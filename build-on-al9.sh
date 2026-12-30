@@ -91,6 +91,7 @@ sleep 1
 tar -zcf openssl-bin-${_openssl_ver}.tar.gz openssl
 sleep 1
 sha256sum -b openssl-bin-${_openssl_ver}.tar.gz > openssl-bin-${_openssl_ver}.tar.gz.sha256
+rm -f openssl
 cd /tmp
 rm -fr "${_tmp_dir}"
 echo

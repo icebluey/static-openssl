@@ -59,7 +59,7 @@ HASHBANGPERL=/usr/bin/perl
 --libdir=/usr/lib64 \
 --openssldir=/etc/ssl \
 enable-zlib no-zstd no-brotli \
-enable-argon2 enable-tls1_3 threads \
+enable-argon2 enable-tls1_3 no-threads \
 enable-camellia enable-seed \
 enable-rfc3779 enable-sctp enable-cms \
 enable-dsa enable-ec enable-ech enable-ecx \

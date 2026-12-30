@@ -86,6 +86,36 @@ cp -af usr/bin/openssl /tmp/_out/
 cd /tmp/_out
 file openssl
 ./openssl version -a
+echo "====================="
+echo "===== Providers ====="
+echo "====================="
+./openssl list -providers
+
+echo "=========================="
+echo "===== KEM Algorithms ====="
+echo "=========================="
+./openssl list -kem-algorithms
+
+echo "================================"
+echo "===== Signature Algorithms ====="
+echo "================================"
+./openssl list -signature-algorithms
+
+echo "================================="
+echo "===== Public Key Algorithms ====="
+echo "================================="
+./openssl list -public-key-algorithms
+
+echo "====================="
+echo "===== EC Curves ====="
+echo "====================="
+./openssl ecparam -list_curves
+
+echo "======================"
+echo "===== TLS Groups ====="
+echo "======================"
+./openssl list -all-tls-groups
+
 _openssl_ver=$(./openssl version 2>&1 | grep -i '^openssl' | awk '{print $2}')
 echo ${_openssl_ver} > version.txt
 sleep 1

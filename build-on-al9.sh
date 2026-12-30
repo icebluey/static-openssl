@@ -122,6 +122,7 @@ sleep 1
 tar -zcf openssl-bin-${_openssl_ver}.tar.gz openssl
 sleep 1
 sha256sum -b openssl-bin-${_openssl_ver}.tar.gz > openssl-bin-${_openssl_ver}.tar.gz.sha256
+./openssl s_client -status -msg -state -trace -connect www.google.com:443 -servername www.google.com </dev/null
 rm -f openssl
 cd /tmp
 rm -fr "${_tmp_dir}"

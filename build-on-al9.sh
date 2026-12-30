@@ -47,8 +47,8 @@ CXX=g++; export CXX
 set -euo pipefail
 _tmp_dir="$(mktemp -d)"
 cd "${_tmp_dir}"
-_openssl41_ver="$(wget -qO- 'https://openssl-library.org/source/index.html' | grep 'openssl-4\.1\.' | sed 's|"|\n|g' | sed 's|/|\n|g' | grep -i '^openssl-4\.1\..*\.tar\.gz$' | cut -d- -f2 | sed 's|\.tar.*||g' | sort -V | uniq | tail -n 1)"
-wget -c -t 9 -T 9 https://github.com/openssl/openssl/releases/download/openssl-${_openssl41_ver}/openssl-${_openssl41_ver}.tar.gz
+_openssl_ver="$(wget -qO- 'https://openssl-library.org/source/index.html' | grep 'openssl-4\.1\.' | sed 's|"|\n|g' | sed 's|/|\n|g' | grep -i '^openssl-4\.1\..*\.tar\.gz$' | cut -d- -f2 | sed 's|\.tar.*||g' | sort -V | uniq | tail -n 1)"
+wget -c -t 9 -T 9 https://github.com/openssl/openssl/releases/download/openssl-${_openssl_ver}/openssl-${_openssl_ver}.tar.gz
 tar -xof openssl-*.tar*
 rm -f openssl-*.tar*
 cd openssl-*
@@ -57,7 +57,7 @@ HASHBANGPERL=/usr/bin/perl
 ./Configure \
 --prefix=/usr \
 --libdir=/usr/lib64 \
---openssldir=/etc/pki/tls \
+--openssldir=/etc/ssl \
 enable-zlib no-zstd no-brotli \
 enable-argon2 enable-tls1_3 threads \
 enable-camellia enable-seed \
@@ -73,9 +73,9 @@ no-module no-dso \
 -static linux-x86_64 '-DDEVRANDOM="\"/dev/urandom\""'
 perl configdata.pm --dump
 make -j$(nproc --all) all
-rm -fr /tmp/openssl41
-make DESTDIR=/tmp/openssl41 install_sw
-cd /tmp/openssl41
+rm -fr /tmp/openssl
+make DESTDIR=/tmp/openssl install_sw
+cd /tmp/openssl
 sed 's|http://|https://|g' -i usr/lib64/pkgconfig/*.pc
 find usr/lib64/ -type f -exec file '{}' \; | sed -n -e 's/^\(.*\):[  ]*ELF.*, not stripped.*/\1/p' | xargs -r -I '{}' strip '{}'
 find usr/bin/ -type f -exec file '{}' \; | sed -n -e 's/^\(.*\):[  ]*ELF.*, not stripped.*/\1/p' | xargs -r -I '{}' strip '{}'
@@ -84,6 +84,7 @@ rm -fr /tmp/_out
 mkdir /tmp/_out
 cp -af usr/bin/openssl /tmp/_out/
 cd /tmp/_out
+file openssl
 ./openssl version -a
 _openssl_ver=$(./openssl version 2>&1 | grep -i '^openssl' | awk '{print $2}')
 echo ${_openssl_ver} > version.txt
@@ -94,6 +95,7 @@ sha256sum -b openssl-bin-${_openssl_ver}.tar.gz > openssl-bin-${_openssl_ver}.ta
 rm -f openssl
 cd /tmp
 rm -fr "${_tmp_dir}"
+rm -fr /tmp/openssl
 echo
 echo ' done'
 echo
